@@ -3,6 +3,7 @@
   "description": "Local desktop windows",
   "windows": ["main", "overlay"],
   "permissions": [
-    "core:event:default"
+    "core:event:default",
+    "updater:default"
   ]
 }
