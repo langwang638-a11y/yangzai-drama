@@ -830,7 +830,7 @@ impl HongGuoRealProvider {
             v3_signer: Signer::new(false),
             stream_proxy: HgStreamProxy::default(),
             danmaku: DanmakuFetcher::new(),
-            preferred_quality: AtomicU32::new(0),
+            preferred_quality: AtomicU32::new(720),
             home_cache: Mutex::new(None),
             search_cache: Mutex::new(HashMap::new()),
             detail_cache: Mutex::new(HashMap::new()),
