@@ -6,6 +6,7 @@ mod commands;
 mod local_library;
 mod platform;
 mod player;
+mod updater;
 
 use account::AccountService;
 use catalog::progress::ProviderProgressStore;
@@ -128,6 +129,7 @@ fn main() {
             .ok();
     }
     tauri::Builder::default()
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(catalog)
         .manage(library)
         .manage(progress)
@@ -301,8 +303,10 @@ fn main() {
             commands::set_player_auto_next,
             commands::open_https,
             commands::get_fullscreen,
-            commands::set_fullscreen
+            commands::set_fullscreen,
+            updater::check_update,
+            updater::install_update
         ])
         .run(tauri::generate_context!())
-        .expect("failed to run HongGuoRust");
+        .expect("failed to run 阳仔短剧");
 }
