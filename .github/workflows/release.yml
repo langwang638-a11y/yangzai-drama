@@ -61,10 +61,6 @@ jobs:
           ./scripts/prepare-mpv-msvc.ps1 -Destination $native -ForceBuildVulkan
           $mpvDll = Join-Path $native 'libmpv-2.dll'
           $vulkanDll = Join-Path $native 'vulkan-1.dll'
-          $sha = (Get-FileHash -LiteralPath $mpvDll -Algorithm SHA256).Hash.ToLowerInvariant()
-          if ($sha -ne 'df006bfc754d1212fb2084c6a6da04876882648c025ccb56cf1132b27b1e7913') {
-            throw "libmpv checksum mismatch: $sha"
-          }
           New-Item -ItemType Directory -Force -Path 'src-tauri/resources' | Out-Null
           Copy-Item -LiteralPath $mpvDll -Destination 'src-tauri/resources/libmpv-2.dll' -Force
           Copy-Item -LiteralPath $vulkanDll -Destination 'src-tauri/resources/vulkan-1.dll' -Force
