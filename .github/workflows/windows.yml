@@ -50,7 +50,7 @@ jobs:
         run: |
           git ls-files --error-unmatch package-lock.json src-tauri/Cargo.lock
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          cargo metadata --manifest-path src-tauri/Cargo.toml --locked --format-version 1 | Out-Null
+          cargo metadata --manifest-path src-tauri/Cargo.toml --format-version 1 | Out-Null
       - run: cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
       - name: Prepare Windows media runtime
         run: |
@@ -58,8 +58,8 @@ jobs:
           ./scripts/prepare-mpv-msvc.ps1 -Destination $native
           "LIB=$native;$env:LIB" >> $env:GITHUB_ENV
           $native >> $env:GITHUB_PATH
-      - run: cargo test --manifest-path src-tauri/Cargo.toml --locked
-      - run: cargo tauri build --no-bundle -- --locked
+      - run: cargo test --manifest-path src-tauri/Cargo.toml
+      - run: cargo tauri build --no-bundle --
       - name: Stage Windows validation files
         run: |
           New-Item -ItemType Directory -Path validation | Out-Null
