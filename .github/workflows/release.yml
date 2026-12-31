@@ -80,9 +80,9 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          cargo test --manifest-path src-tauri/Cargo.toml --locked
+          cargo test --manifest-path src-tauri/Cargo.toml
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          cargo tauri build --config 'src-tauri/tauri.bundle.conf.json' --bundles nsis -- --locked
+          cargo tauri build --config 'src-tauri/tauri.bundle.conf.json' --bundles nsis --
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
 
       - name: Stage Windows release assets
@@ -174,8 +174,8 @@ jobs:
           npm ci
           npm run build
           cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
-          cargo test --manifest-path src-tauri/Cargo.toml --locked
-          cargo tauri build --config src-tauri/tauri.macos.conf.json --target ${{ matrix.target }} --bundles app -- --locked
+          cargo test --manifest-path src-tauri/Cargo.toml
+          cargo tauri build --config src-tauri/tauri.macos.conf.json --target ${{ matrix.target }} --bundles app --
 
       - name: Bundle libmpv dylibs, ad-hoc sign and create DMG
         run: |
@@ -263,8 +263,8 @@ jobs:
           npm ci
           npm run build
           cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
-          cargo test --manifest-path src-tauri/Cargo.toml --locked
-          cargo tauri build --config src-tauri/tauri.linux.conf.json --bundles deb,appimage -- --locked
+          cargo test --manifest-path src-tauri/Cargo.toml
+          cargo tauri build --config src-tauri/tauri.linux.conf.json --bundles deb,appimage --
 
       - name: Stage Linux release assets
         run: |
