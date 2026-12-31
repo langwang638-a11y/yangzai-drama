@@ -20,9 +20,22 @@ function App() {
   const transitionRef = useRef(false);
   const startupCheckedRef = useRef(false);
   const dismissSeqRef = useRef(0);
+  useEffect(() => {
+    const core = window.__TAURI__?.core;
+    if (!core) return;
+    const timer = window.setTimeout(() => {
+      void core.invoke<string | null>("check_update").then(version => {
+        if (version && window.confirm(`阳仔短剧有新版本 ${version}，现在更新吗？`)) {
+          void core.invoke("install_update").catch(err =>
+            window.alert(`更新失败：${String(err)}`));
+        }
+      }).catch(() => {});
+    }, 8000);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   // Refresh watch progress whenever the user returns from the overlay player.
-  useEffect(() => {
+    useEffect(() => {
     let alive = true;
     let unlisten: (() => void) | null = null;
     const listen = window.__TAURI__?.event?.listen;
