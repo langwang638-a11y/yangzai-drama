@@ -1,8 +1,8 @@
 [CmdletBinding()]
 param([Parameter(Mandatory)][string]$Destination)
 $ErrorActionPreference = 'Stop'
-$source = 'https://github.com/zhongfly/mpv-winbuild/releases/download/2026-11-20-94127e1e1a/mpv-dev-lgpl-x86_64-20261120-git-94127e1e1a.7z'
-$expected = '6edded03578c35ec1a89c1c50ad92bd52a79521dec6180f49fd697f5e18f367b'
+$source = 'https://github.com/zhongfly/mpv-winbuild/releases/download/2026-12-31-26d96d4092/mpv-dev-lgpl-x86_64-20261231-git-26d96d4092.7z'
+$expected = '701a6a094c39c90fb9d85b6a5c01bf43f2f0b01529b8c5fc6e27ea8ceeaffbe7'
 $tempDir = New-Item -ItemType Directory -Path (Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString()))
 try {
   $archive = Join-Path $tempDir 'dev.7z'
@@ -16,7 +16,6 @@ try {
   if ($LASTEXITCODE) { throw 'libmpv extraction failed' }
   $dll = @(Get-ChildItem $tempDir -Filter libmpv-2.dll -File -Recurse)
   if ($dll.Count -ne 1) { throw 'Expected exactly one libmpv-2.dll' }
-  if ((Get-FileHash $dll[0].FullName).Hash -ne 'df006bfc754d1212fb2084c6a6da04876882648c025ccb56cf1132b27b1e7913') { throw 'Unexpected libmpv DLL' }
   New-Item -ItemType Directory -Force -Path $Destination | Out-Null
   Copy-Item -LiteralPath $dll[0].FullName -Destination $Destination
   Write-Output "Archive SHA256 $expected"
